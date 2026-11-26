@@ -222,6 +222,7 @@ h2 {
 .st-seg-bat { fill: var(--c-battery); }
 .st-seg-fc { fill: var(--c-avionics); }
 .st-seg-web { fill: var(--c-carbon); }
+.st-air { fill: var(--flow); }
 .st-hatch { fill: var(--muted); }
 .st-split { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
 .st-in { font-family: var(--mono); font-size: 8.5px; fill: var(--fg); }
@@ -235,8 +236,8 @@ h2 {
 /* speed gauge */
 .gauge-track { position: relative; height: 12px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .gauge-fill { position: absolute; inset: 0 auto 0 0; }
-.gauge-fill.full { width: 90.86%; background: linear-gradient(90deg, rgba(54, 200, 255, .15), rgba(54, 200, 255, .85)); }
-.gauge-fill.nom { width: 80%; background: linear-gradient(90deg, rgba(234, 250, 255, .25), rgba(234, 250, 255, .95)); }
+.gauge-fill.full { width: 94.57%; background: linear-gradient(90deg, rgba(54, 200, 255, .15), rgba(54, 200, 255, .85)); }
+.gauge-fill.nom { width: 83.43%; background: linear-gradient(90deg, rgba(234, 250, 255, .25), rgba(234, 250, 255, .95)); }
 .gauge-scale { position: relative; height: 18px; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
 .gauge-scale span { position: absolute; top: 0; transform: translateX(-50%); }
 .gauge-scale span:first-child { transform: none; }
@@ -332,7 +333,7 @@ footer { border-top: 1px solid var(--line); }
   </div>
   <h1>SPEED-QUAD TS5</h1>
   <p class="lede">A 5-inch, 6S tail-sitter quad built for straight-line speed, with a fully 3D-printed airframe. It takes off nose-up, pitches over 90° and flies on four X-pattern fins, with a motor nacelle at the tip of each fin.</p>
-  <p class="status">Design study · Fusion 360 · rev. v4.1 · print files ready, not yet printed or flown</p>
+  <p class="status">Design study · Fusion 360 · rev. v5.2 · real parts modeled, print files ready, not yet printed or flown</p>
   <p class="status">Modeled and CFD-tested by Claude, Anthropic's AI · <a href="#cfd">see the CFD run</a> · <a href="https://kimhyunseok.gumroad.com/l/fieldmanual" target="_blank" rel="noopener">the Fusion 360 setup</a></p>
 </header>
 
@@ -355,9 +356,9 @@ footer { border-top: 1px solid var(--line); }
 
 <section class="wrap figures" aria-label="Key figures">
   <div class="fig"><span class="k">Length</span><span class="v">360<small>mm</small></span><span class="s">nose tip to tail</span></div>
-  <div class="fig"><span class="k">Span</span><span class="v">≈266<small>mm</small></span><span class="s">across prop discs</span></div>
-  <div class="fig"><span class="k">All-up weight</span><span class="v">≈761<small>g</small></span><span class="s">estimated, 6S 1300 mAh</span></div>
-  <div class="fig"><span class="k">Pitch-speed ceiling</span><span class="v">≈318<small>km/h</small></span><span class="s">25.2 V, theoretical</span></div>
+  <div class="fig"><span class="k">Span</span><span class="v">≈270<small>mm</small></span><span class="s">across prop discs</span></div>
+  <div class="fig"><span class="k">All-up weight</span><span class="v">≈722<small>g</small></span><span class="s">estimated, 6S 1300 mAh</span></div>
+  <div class="fig"><span class="k">Pitch-speed ceiling</span><span class="v">≈331<small>km/h</small></span><span class="s">25.2 V, theoretical</span></div>
 </section>
 
 <nav class="secnav" aria-label="Spec sheet sections">
@@ -386,7 +387,7 @@ footer { border-top: 1px solid var(--line); }
         <div class="item"><span class="k">Class</span><span class="v">5-inch props, 6S</span></div>
         <div class="item"><span class="k">Props</span><span class="v">Tractor</span><span class="d">At the front of each nacelle</span></div>
         <div class="item"><span class="k">Launch / recovery</span><span class="v">Hand or cradle</span><span class="d">Hand launch and catch, or a ground cradle. The airframe can't stand on its nacelle tips.</span></div>
-        <div class="item"><span class="k">Status</span><span class="v">Print-ready design</span><span class="d">Fully 3D-printable airframe and internal layout complete in Fusion 360, print files exported. Not yet printed or flown.</span></div>
+        <div class="item"><span class="k">Status</span><span class="v">Print-ready design</span><span class="d">Fully 3D-printable airframe with every real part modeled in Fusion 360: motors, props, ESC, flight controller, GPS, battery, camera, VTX, receiver and wiring. Print files exported. Not yet printed or flown.</span></div>
       </div>
     </div>
   </section>
@@ -396,13 +397,13 @@ footer { border-top: 1px solid var(--line); }
     <div class="sec-b">
       <div class="items">
         <div class="item"><span class="k">Overall length</span><span class="v">360<small>mm</small></span><span class="d">Nose tip to tail</span></div>
-        <div class="item"><span class="k">Span across props</span><span class="v">≈ 266<small>mm</small></span></div>
-        <div class="item"><span class="k">Motor to motor</span><span class="v">196<small>mm</small></span><span class="d">Diagonal · <span class="n">138.6 mm</span> adjacent</span></div>
-        <div class="item"><span class="k">Motor radius</span><span class="v">98<small>mm</small></span><span class="d">From the fuselage axis</span></div>
-        <div class="item"><span class="k">Prop disc to prop disc</span><span class="v">11.6<small>mm gap</small></span></div>
-        <div class="item"><span class="k">Prop disc to fuselage</span><span class="v">5.6<small>mm gap</small></span></div>
+        <div class="item"><span class="k">Span across props</span><span class="v">≈ 270<small>mm</small></span></div>
+        <div class="item"><span class="k">Motor to motor</span><span class="v">198<small>mm</small></span><span class="d">Diagonal · <span class="n">140.0 mm</span> adjacent</span></div>
+        <div class="item"><span class="k">Motor radius</span><span class="v">99<small>mm</small></span><span class="d">From the fuselage axis</span></div>
+        <div class="item"><span class="k">Prop disc to prop disc</span><span class="v">10.5<small>mm gap</small></span></div>
+        <div class="item"><span class="k">Prop disc to fuselage</span><span class="v">5.4<small>mm gap</small></span></div>
       </div>
-      <p class="note">The motors sit on a 98 mm radius, the smallest that keeps at least 5 mm between the 5-inch prop discs and the fuselage.</p>
+      <p class="note">The motors sit on a 99 mm radius, the smallest that keeps at least 5 mm between the 5.1-inch prop discs and the fuselage and 10 mm between neighboring discs.</p>
     </div>
   </section>
 
@@ -410,47 +411,47 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">03</span><h2 id="h-propulsion">Propulsion &amp; power</h2></header>
     <div class="sec-b">
       <div class="items c4">
-        <div class="item"><span class="k">Motors</span><span class="v">4 × 2207</span><span class="d">1950 KV</span></div>
-        <div class="item"><span class="k">Props</span><span class="v">5 × 5</span><span class="d">Two-blade, <span class="n">127 mm</span> diameter, <span class="n">127 mm</span> pitch</span></div>
-        <div class="item"><span class="k">Battery</span><span class="v">6S 1300<small>mAh</small></span><span class="d">LiPo, <span class="n">75 × 35 × 40 mm</span>, <span class="n">215 g</span>, loads from the top under the long hatch</span></div>
-        <div class="item"><span class="k">ESC</span><span class="v">4-in-1, 20 × 20</span><span class="d">Soft-mounted under the flight controller. Motor wires run through a channel inside each fin.</span></div>
+        <div class="item"><span class="k">Motors</span><span class="v">4 × 2207.5</span><span class="d">T-Motor F60 PRO V, 1950 KV, <span class="n">33.9 g</span> each</span></div>
+        <div class="item"><span class="k">Props</span><span class="v">5.1 × 5.2</span><span class="d">Gemfan 5152 two-blade, <span class="n">129.5 mm</span> diameter, <span class="n">132 mm</span> pitch</span></div>
+        <div class="item"><span class="k">Battery</span><span class="v">6S 1300<small>mAh</small></span><span class="d">Tattu R-Line V6 160C, <span class="n">78 × 39.5 × 33 mm</span>, <span class="n">203 g</span>, standing on its side; loads from the top under the long hatch</span></div>
+        <div class="item"><span class="k">ESC</span><span class="v">4-in-1, 70 A</span><span class="d">Sequre Blueson A1 (AM32), <span class="n">42.5 × 36 mm</span> on <span class="n">20 × 20 mm</span> holes, soft-mounted under the flight controller on a printed tray. Motor leads run through an <span class="n">8 × 2.8 mm</span> channel inside each fin.</span></div>
       </div>
       <figure class="panel frontview">
         <svg viewBox="-140 -140 280 280" role="img" aria-label="Front view seen from the nose: the 45 and 225 degree props turn counter-clockwise, the 135 and 315 degree props clockwise">
           <circle class="fv-fus" r="31"/>
-          <line class="fv-fin" x1="-8.5" y1="-8.5" x2="-58.7" y2="-58.7"/>
-          <line class="fv-fin" x1="8.5" y1="-8.5" x2="58.7" y2="-58.7"/>
-          <line class="fv-fin" x1="8.5" y1="8.5" x2="58.7" y2="58.7"/>
-          <line class="fv-fin" x1="-8.5" y1="8.5" x2="-58.7" y2="58.7"/>
-          <circle class="fv-disc" cx="-69.3" cy="-69.3" r="63.5"/>
-          <circle class="fv-nac" cx="-69.3" cy="-69.3" r="15"/>
-          <path class="fv-arc" d="M-71.8 -116.2 A47 47 0 0 0 -116.2 -71.8"/>
-          <path class="fv-head" d="M-116.6 -64.8 L-120.7 -72 L-111.7 -71.5 Z"/>
-          <text class="fv-rot" x="-89.8" y="-89.8" text-anchor="middle" dominant-baseline="central">CCW</text>
-          <text class="fv-ang" x="-121" y="-128" text-anchor="middle" dominant-baseline="central">45°</text>
-          <circle class="fv-disc" cx="69.3" cy="-69.3" r="63.5"/>
-          <circle class="fv-nac" cx="69.3" cy="-69.3" r="15"/>
-          <path class="fv-arc" d="M71.8 -116.2 A47 47 0 0 1 116.2 -71.8"/>
-          <path class="fv-head" d="M116.6 -64.8 L120.7 -72 L111.7 -71.5 Z"/>
-          <text class="fv-rot" x="89.8" y="-89.8" text-anchor="middle" dominant-baseline="central">CW</text>
-          <text class="fv-ang" x="121" y="-128" text-anchor="middle" dominant-baseline="central">135°</text>
-          <circle class="fv-disc" cx="69.3" cy="69.3" r="63.5"/>
-          <circle class="fv-nac" cx="69.3" cy="69.3" r="15"/>
-          <path class="fv-arc" d="M71.8 116.2 A47 47 0 0 0 116.2 71.8"/>
-          <path class="fv-head" d="M116.6 64.8 L120.7 72 L111.7 71.5 Z"/>
-          <text class="fv-rot" x="89.8" y="89.8" text-anchor="middle" dominant-baseline="central">CCW</text>
-          <text class="fv-ang" x="121" y="128" text-anchor="middle" dominant-baseline="central">225°</text>
-          <circle class="fv-disc" cx="-69.3" cy="69.3" r="63.5"/>
-          <circle class="fv-nac" cx="-69.3" cy="69.3" r="15"/>
-          <path class="fv-arc" d="M-71.8 116.2 A47 47 0 0 1 -116.2 71.8"/>
-          <path class="fv-head" d="M-116.6 64.8 L-120.7 72 L-111.7 71.5 Z"/>
-          <text class="fv-rot" x="-89.8" y="89.8" text-anchor="middle" dominant-baseline="central">CW</text>
-          <text class="fv-ang" x="-121" y="128" text-anchor="middle" dominant-baseline="central">315°</text>
+          <line class="fv-fin" x1="-8.5" y1="-8.5" x2="-59.4" y2="-59.4"/>
+          <line class="fv-fin" x1="8.5" y1="-8.5" x2="59.4" y2="-59.4"/>
+          <line class="fv-fin" x1="8.5" y1="8.5" x2="59.4" y2="59.4"/>
+          <line class="fv-fin" x1="-8.5" y1="8.5" x2="-59.4" y2="59.4"/>
+          <circle class="fv-disc" cx="-70.0" cy="-70.0" r="64.8"/>
+          <circle class="fv-nac" cx="-70.0" cy="-70.0" r="15"/>
+          <path class="fv-arc" d="M-72.5 -116.9 A47 47 0 0 0 -116.9 -72.5"/>
+          <path class="fv-head" d="M-117.3 -65.5 L-121.4 -72.7 L-112.4 -72.2 Z"/>
+          <text class="fv-rot" x="-90.5" y="-90.5" text-anchor="middle" dominant-baseline="central">CCW</text>
+          <text class="fv-ang" x="-121.7" y="-128.7" text-anchor="middle" dominant-baseline="central">45°</text>
+          <circle class="fv-disc" cx="70.0" cy="-70.0" r="64.8"/>
+          <circle class="fv-nac" cx="70.0" cy="-70.0" r="15"/>
+          <path class="fv-arc" d="M72.5 -116.9 A47 47 0 0 1 116.9 -72.5"/>
+          <path class="fv-head" d="M117.3 -65.5 L121.4 -72.7 L112.4 -72.2 Z"/>
+          <text class="fv-rot" x="90.5" y="-90.5" text-anchor="middle" dominant-baseline="central">CW</text>
+          <text class="fv-ang" x="121.7" y="-128.7" text-anchor="middle" dominant-baseline="central">135°</text>
+          <circle class="fv-disc" cx="70.0" cy="70.0" r="64.8"/>
+          <circle class="fv-nac" cx="70.0" cy="70.0" r="15"/>
+          <path class="fv-arc" d="M72.5 116.9 A47 47 0 0 0 116.9 72.5"/>
+          <path class="fv-head" d="M117.3 65.5 L121.4 72.7 L112.4 72.2 Z"/>
+          <text class="fv-rot" x="90.5" y="90.5" text-anchor="middle" dominant-baseline="central">CCW</text>
+          <text class="fv-ang" x="121.7" y="128.7" text-anchor="middle" dominant-baseline="central">225°</text>
+          <circle class="fv-disc" cx="-70.0" cy="70.0" r="64.8"/>
+          <circle class="fv-nac" cx="-70.0" cy="70.0" r="15"/>
+          <path class="fv-arc" d="M-72.5 116.9 A47 47 0 0 1 -116.9 72.5"/>
+          <path class="fv-head" d="M-117.3 65.5 L-121.4 72.7 L-112.4 72.2 Z"/>
+          <text class="fv-rot" x="-90.5" y="90.5" text-anchor="middle" dominant-baseline="central">CW</text>
+          <text class="fv-ang" x="-121.7" y="128.7" text-anchor="middle" dominant-baseline="central">315°</text>
         </svg>
         <figcaption>
           <p class="panel-h">Prop rotation · seen from the nose</p>
           <p>The <span class="n">45°</span> and <span class="n">225°</span> props turn counter-clockwise, the <span class="n">135°</span> and <span class="n">315°</span> props clockwise, so each diagonal pair turns the same way.</p>
-          <p class="d">Dashed circles are the 5-inch prop discs. Arm angles are the CAD model's, measured looking forward from the tail, so they appear mirrored in this nose-on view.</p>
+          <p class="d">Dashed circles are the 5.1-inch prop discs. Arm angles are the CAD model's, measured looking forward from the tail, so they appear mirrored in this nose-on view.</p>
         </figcaption>
       </figure>
       <div class="panel">
@@ -470,13 +471,14 @@ footer { border-top: 1px solid var(--line); }
       <div class="panel">
         <p class="panel-h">Cooling air path · electronics bay</p>
         <div class="items c2">
-          <div class="item"><span class="k">Inlet</span><span class="v">≈ 116<small>mm²</small></span><span class="d">Two NACA flush inlets</span></div>
-          <div class="item"><span class="k">Exhaust</span><span class="v">≈ 120<small>mm²</small></span><span class="d">Hatch slots and the tail hole</span></div>
+          <div class="item"><span class="k">Inlet</span><span class="v">≈ 166<small>mm²</small></span><span class="d">Two NACA flush inlets and four nose inlets</span></div>
+          <div class="item"><span class="k">Exhaust</span><span class="v">≈ 257<small>mm²</small></span><span class="d">Four NACA-type exhaust ducts and the open tail</span></div>
         </div>
         <ol class="steps" aria-label="Cooling air path through the electronics bay">
-          <li>NACA flush inlet on each side of the fuselage (<span class="n">7°</span> ramp, <span class="n">17 mm</span> throat)</li>
-          <li>Into the bay beside the 4-in-1 ESC and flight controller</li>
-          <li>Out through two slots in the hatch and the <span class="n">Ø8 mm</span> tail hole</li>
+          <li>NACA flush inlet on each side, just behind the nose cone (<span class="n">7°</span> ramp, <span class="n">17 mm</span> throat), plus four <span class="n">Ø4 mm</span> ram inlets in the nose</li>
+          <li>The throats blow onto the battery's sides; the air runs past the 4-in-1 ESC and flight controller</li>
+          <li>Through the internal X-web, one sector per exhaust duct</li>
+          <li>Out through four NACA-type exhaust ducts between the fins and the open tail (<span class="n">Ø10.9 mm</span>)</li>
         </ol>
       </div>
     </div>
@@ -486,49 +488,50 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">04</span><h2 id="h-mass">Mass &amp; balance</h2><span class="tag">estimated</span></header>
     <div class="sec-b">
       <div class="panel">
-        <div class="total"><span>All-up weight</span><b>≈ 761 g</b></div>
+        <div class="total"><span>All-up weight</span><b>≈ 722 g</b></div>
         <ul class="bars">
-        <li><span class="lbl">Printed airframe</span><span class="track"><span class="fill" style="width:100%;background:var(--c-airframe)"></span></span><span class="val">291 g</span></li>
-        <li><span class="lbl">Battery</span><span class="track"><span class="fill" style="width:73.8%;background:var(--c-battery)"></span></span><span class="val">215 g</span></li>
-        <li><span class="lbl">Motors (4)</span><span class="track"><span class="fill" style="width:44%;background:var(--c-motor)"></span></span><span class="val">128 g</span></li>
-        <li><span class="lbl">Electronics</span><span class="track"><span class="fill" style="width:20.3%;background:var(--c-avionics)"></span></span><span class="val">59 g</span></li>
-        <li><span class="lbl">Wiring, XT60 &amp; screws</span><span class="track"><span class="fill" style="width:16.5%;background:var(--c-wiring)"></span></span><span class="val">48 g</span></li>
-        <li><span class="lbl">Props (4)</span><span class="track"><span class="fill" style="width:6.9%;background:var(--c-prop);outline:1px solid var(--faint)"></span></span><span class="val">20 g</span></li>
+        <li><span class="lbl">Printed airframe</span><span class="track"><span class="fill" style="width:100%;background:var(--c-airframe)"></span></span><span class="val">271 g</span></li>
+        <li><span class="lbl">Battery</span><span class="track"><span class="fill" style="width:74.9%;background:var(--c-battery)"></span></span><span class="val">203 g</span></li>
+        <li><span class="lbl">Motors (4)</span><span class="track"><span class="fill" style="width:50.2%;background:var(--c-motor)"></span></span><span class="val">136 g</span></li>
+        <li><span class="lbl">Electronics</span><span class="track"><span class="fill" style="width:19.2%;background:var(--c-avionics)"></span></span><span class="val">52 g</span></li>
+        <li><span class="lbl">Wiring, XT60 &amp; screws</span><span class="track"><span class="fill" style="width:16.6%;background:var(--c-wiring)"></span></span><span class="val">45 g</span></li>
+        <li><span class="lbl">Props (4)</span><span class="track"><span class="fill" style="width:5.5%;background:var(--c-prop);outline:1px solid var(--faint)"></span></span><span class="val">15 g</span></li>
       </ul>
       </div>
       <div class="items">
-        <div class="item"><span class="k">Center of gravity</span><span class="v">156.7<small>mm</small></span><span class="d">Behind the nose tip (43.5% of length), on the centerline</span></div>
-        <div class="item"><span class="k">Fin aerodynamic center</span><span class="v">201.0<small>mm</small></span><span class="d">Behind the nose tip, <span class="n">44.3 mm</span> behind the CG</span></div>
-        <div class="item"><span class="k">Static margin</span><span class="v">≈ 73%<small>MAC</small></span><span class="d">From the fins alone (MAC <span class="n">60.5 mm</span>). The fuselage's destabilizing effect isn't included, so the real margin is lower.</span></div>
+        <div class="item"><span class="k">Center of gravity</span><span class="v">157.4<small>mm</small></span><span class="d">Behind the nose tip (43.7% of length), on the centerline</span></div>
+        <div class="item"><span class="k">Fin aerodynamic center</span><span class="v">201.0<small>mm</small></span><span class="d">Behind the nose tip, <span class="n">43.6 mm</span> behind the CG</span></div>
+        <div class="item"><span class="k">Static margin</span><span class="v">≈ 72%<small>MAC</small></span><span class="d">From the fins alone (MAC <span class="n">60.5 mm</span>). The fuselage's destabilizing effect isn't included, so the real margin is lower.</span></div>
       </div>
       <figure class="station">
-        <figcaption>Station map · mm from the nose tip</figcaption>
-        <svg viewBox="0 0 400 96" role="img" aria-label="Station map: nose bay 2 to 76 mm, nose split at 77 mm, top hatch 77 to 184 mm, battery 78 to 153 mm, CG at 156.7 mm, ESC and flight-controller stack 155 to 185 mm, fin aerodynamic center at 201 mm, internal X-web 219 to 272 mm, fuselage 360 mm long">
-          <rect class="st-hull" x="20" y="34" width="360" height="22" rx="6"/>
+        <figcaption>Station map · mm from the nose tip · blue bars: NACA inlets <span style="white-space:nowrap">85–126</span>, exhaust ducts <span style="white-space:nowrap">246–280</span></figcaption>
+        <svg viewBox="0 0 400 96" role="img" aria-label="Station map: nose bay 2 to 76 mm, nose split at 77 mm, top hatch 77 to 184 mm, NACA inlets 85 to 126 mm, battery 78 to 156 mm, CG at 157.4 mm, stack tray 156.5 to 215 mm, fin aerodynamic center at 201 mm, internal X-web 219 to 272 mm, exhaust ducts 246 to 280 mm, open tail at 324 mm">
+          <rect class="st-hull" x="20" y="34" width="324" height="22" rx="6"/>
           <rect class="st-hatch" x="97" y="28.5" width="107" height="2.5"/>
           <rect class="st-seg-bay" x="22" y="37" width="74" height="16"/>
-          <rect class="st-seg-bat" x="98" y="37" width="75" height="16"/>
-          <rect class="st-seg-fc" x="175" y="37" width="30" height="16"/>
+          <rect class="st-seg-bat" x="98" y="37" width="78" height="16"/>
+          <rect class="st-seg-fc" x="176.5" y="37" width="58.5" height="16"/>
           <rect class="st-seg-web" x="239" y="37" width="53" height="16"/>
+          <rect class="st-air" x="105" y="58" width="41" height="2.5"/>
+          <rect class="st-air" x="266" y="58" width="34" height="2.5"/>
           <line class="st-split" x1="97" y1="30" x2="97" y2="60"/>
           <text class="st-in" x="59" y="48" text-anchor="middle">nose bay</text>
-          <text class="st-in-dark" x="135.5" y="48" text-anchor="middle">battery</text>
-          <text class="st-in" x="190" y="48" text-anchor="middle">FC</text>
+          <text class="st-in-dark" x="137" y="48" text-anchor="middle">battery</text>
+          <text class="st-in" x="205.8" y="48" text-anchor="middle">stack</text>
           <text class="st-in" x="265.5" y="48" text-anchor="middle">X-web</text>
           <text class="st-lbl" x="125" y="24.5" text-anchor="middle">top hatch</text>
-          <path class="st-cg" d="M172.7 15 L180.7 15 L176.7 22 Z"/>
-          <text class="st-lbl" x="176.7" y="11" text-anchor="middle">CG 156.7</text>
+          <path class="st-cg" d="M173.4 15 L181.4 15 L177.4 22 Z"/>
+          <text class="st-lbl" x="177.4" y="11" text-anchor="middle">CG 157.4</text>
           <path class="st-ac" d="M217 66 L225 66 L221 59 Z"/>
           <text class="st-lbl" x="221" y="76" text-anchor="middle">fin AC 201.0</text>
           <text class="st-lbl" x="97" y="11" text-anchor="middle">split 77</text>
           <line class="st-tick" x1="20" y1="84" x2="20" y2="88"/><text class="st-scale" x="20" y="95" text-anchor="middle">0</text>
           <line class="st-tick" x1="120" y1="84" x2="120" y2="88"/><text class="st-scale" x="120" y="95" text-anchor="middle">100</text>
           <line class="st-tick" x1="220" y1="84" x2="220" y2="88"/><text class="st-scale" x="220" y="95" text-anchor="middle">200</text>
-          <line class="st-tick" x1="320" y1="84" x2="320" y2="88"/><text class="st-scale" x="320" y="95" text-anchor="middle">300</text>
-          <line class="st-tick" x1="380" y1="84" x2="380" y2="88"/><text class="st-scale" x="380" y="95" text-anchor="middle">360</text>
+          <line class="st-tick" x1="344" y1="84" x2="344" y2="88"/><text class="st-scale" x="344" y="95" text-anchor="middle">324</text>
         </svg>
       </figure>
-      <p class="note">Electronics at catalog mass. Printed parts from CAD volume at 1.27 g/cm³ (PETG), with the exposed fins at 45% density (4 walls, 20% infill): main body 217 g, nose cone 30 g, four nacelle tail cones 25 g, hatch 13 g, tail cone 6 g.</p>
+      <p class="note">Electronics at catalog mass. Printed parts from CAD volume at 1.27 g/cm³ (PETG), with the exposed fins at 45% density (4 walls, 20% infill): main body 189 g, nose cone 30 g, four nacelle tail cones 25 g, hatch 14 g, stack tray 6 g, tail cone 6 g, GPS mount 2 g.</p>
     </div>
   </section>
 
@@ -537,16 +540,16 @@ footer { border-top: 1px solid var(--line); }
     <div class="sec-b">
       <div class="panel">
         <p class="panel-h">Pitch-speed ceiling</p>
-        <div class="gauge" role="img" aria-label="Pitch-speed ceiling: about 280 km/h at 22.2 volts and about 318 km/h at 25.2 volts, on a 0 to 350 km/h scale">
+        <div class="gauge" role="img" aria-label="Pitch-speed ceiling: about 292 km/h at 22.2 volts and about 331 km/h at 25.2 volts, on a 0 to 350 km/h scale">
           <div class="gauge-track"><span class="gauge-fill full"></span><span class="gauge-fill nom"></span></div>
           <div class="gauge-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:28.57%">100</span><span style="left:57.14%">200</span><span style="left:85.71%">300</span><span class="unit">km/h</span></div>
         </div>
         <div class="items c2">
-          <div class="item"><span class="k"><i class="sw nom"></i>Nominal · 22.2 V</span><span class="v">≈ 280<small>km/h</small></span></div>
-          <div class="item"><span class="k"><i class="sw full"></i>Full charge · 25.2 V</span><span class="v">≈ 318<small>km/h</small></span></div>
+          <div class="item"><span class="k"><i class="sw nom"></i>Nominal · 22.2 V</span><span class="v">≈ 292<small>km/h</small></span></div>
+          <div class="item"><span class="k"><i class="sw full"></i>Full charge · 25.2 V</span><span class="v">≈ 331<small>km/h</small></span></div>
         </div>
       </div>
-      <p class="note">Assumes loaded rpm is 85% of KV × voltage. Top speed is set by prop pitch × rpm rather than airframe drag, so going faster needs higher-pitch props, higher KV or more voltage. Not flight-tested.</p>
+      <p class="note">Assumes loaded rpm is 85% of KV × voltage with the Gemfan 5152 (<span class="n">5.2 in</span> pitch). A blade-element model of that prop against the CFD drag puts the top speed at about 307–331 km/h, also theoretical. Top speed is set by prop pitch × rpm rather than airframe drag, so going faster needs higher-pitch props, higher KV or more voltage. Not flight-tested.</p>
       <p class="note">The airflow in the 3D view comes from a potential-flow model of the fuselage and nacelle pods plus a simple prop-slipstream model. It shows the flow pattern; it is not wind-tunnel or CFD data. The CFD results are in section 06.</p>
     </div>
   </section>
@@ -577,10 +580,10 @@ footer { border-top: 1px solid var(--line); }
       <div class="panel">
         <p class="panel-h">What it says about 300 km/h</p>
         <ul class="todo">
-          <li><b>Props first.</b> 300 km/h needs a pitch speed of about 375–405 km/h, and the current 5×5 at 1950 KV gives 280–318. Pitch × rpm has to go up 35–45%: higher pitch, higher KV or 8S.</li>
+          <li><b>Props first.</b> 300 km/h needs a pitch speed of about 375–405 km/h, and the Gemfan 5152 at 1950 KV gives 292–331. Pitch × rpm has to go up 35–45%: higher pitch, higher KV or 8S.</li>
           <li><b>Spinners on the motors.</b> 88% of the drag is pressure drag, so the flat motor fronts are the first shape fix.</li>
           <li><b>A bigger battery.</b> 110–135 A means 85–105C from a 6S 1300 mAh pack.</li>
-          <li><b>A baffle in the bay</b> to send the inlet air through the ESC instead of round the stack.</li>
+          <li><b>Bay airflow.</b> Since this run the inlets moved 40 mm forward to blow onto the battery, and the air now leaves through four NACA-type exhaust ducts at the tail (rev. v5.1–v5.2). Not re-simulated yet.</li>
         </ul>
       </div>
       <ol class="pipeline" aria-label="How Claude ran it">
@@ -588,7 +591,7 @@ footer { border-top: 1px solid var(--line); }
         <li><b>2 · Setup and solve</b>Python scripts in CFD for import, materials and mesh. Window automation for inlet speed and far-field pressure. k-ε turbulence, 400 iterations.</li>
         <li><b>3 · Results</b>Forces read from the solver's output files. Planes, traces and screenshots placed through the CFD window.</li>
       </ol>
-      <p class="note">Coarse automatic mesh (about 435k fluid cells), no spinning props and flat motor fronts, so treat the drag as an upper bound. In the inlet run the turbulence residuals did not settle everywhere. Velocity and pressure did, and the drag matched the 280 km/h run scaled by speed² to within 0.1%. Not wind-tunnel or flight data.</p>
+      <p class="note">Run on the rev. v4.2 airframe. Coarse automatic mesh (about 435k fluid cells), no spinning props and flat motor fronts, so treat the drag as an upper bound. In the inlet run the turbulence residuals did not settle everywhere. Velocity and pressure did, and the drag matched the 280 km/h run scaled by speed² to within 0.1%. Not wind-tunnel or flight data.</p>
       <div class="book">
         <p>Want Claude to design your own aircraft in Fusion 360?<span>The field manual shows how to connect Claude to Fusion 360 and model parts like this airframe just by asking.</span></p>
         <a class="cta-btn" href="https://kimhyunseok.gumroad.com/l/fieldmanual" target="_blank" rel="noopener">Get the field manual</a>
@@ -602,29 +605,33 @@ footer { border-top: 1px solid var(--line); }
       <div class="items c2">
         <div class="item wide"><span class="k">Structure</span><span class="v">100% printed, no carbon</span><span class="d">The main body is one print: fuselage, all four fins and the nacelle fronts. An internal X-web (<span class="n">3.5 mm</span>) ties opposite fins together, and a web inside each nacelle carries thrust from the motor wall into the fin.</span></div>
         <div class="item"><span class="k">Fuselage</span><span class="v">Ø62<small>mm</small></span><span class="d">Body of revolution following the NACA 4-digit thickness law, widest at 30% of length, fineness ratio <span class="n">5.8</span>, with a <span class="n">1.6 mm</span> printed wall.</span></div>
-        <div class="item"><span class="k">Top hatch</span><span class="v">107<small>mm</small></span><span class="d">Covers the battery and the stack. The front lip hooks under the nose cone and one M2 screw holds the rear, so the battery drops straight in from the top.</span></div>
-        <div class="item"><span class="k">Fins ×4</span><span class="v">NACA 0030 → 0015</span><span class="d">Flared root and a concave trailing edge: chord <span class="n">101 mm</span> at the root down to <span class="n">45 mm</span> at the nacelle, MAC <span class="n">60.5 mm</span>. A channel inside each fin carries the motor wires.</span></div>
-        <div class="item"><span class="k">Arm stiffness</span><span class="v">≈ 175<small>Hz</small></span><span class="d">First bending mode of one arm in PETG, from a beam model; about <span class="n">290 Hz</span> in carbon-filled nylon. The carbon-plate v3 arm modeled at <span class="n">138 Hz</span>.</span></div>
-        <div class="item"><span class="k">Nacelles ×4</span><span class="v">Ø30 × 95<small>mm</small></span><span class="d">The pointed tail cone comes off (one M2 screw) for hex-key access to the motor screws. <span class="n">4 mm</span> motor wall (<span class="n">16 × 16 mm</span> M3), <span class="n">1.6 mm</span> skin.</span></div>
-        <div class="item"><span class="k">NACA inlets ×2</span><span class="v">7°<small>ramp</small></span><span class="d">Flush inlets on both sides of the fuselage, <span class="n">41 mm</span> long with a <span class="n">17 × 5 mm</span> throat, feeding the electronics bay.</span></div>
-        <div class="item"><span class="k">Nose cone</span><span class="v">77<small>mm</small></span><span class="d">Holds the FPV camera (<span class="n">Ø15 mm</span> window), VTX and receiver. Slides over three fingers and takes two M3 screws. It stays on for battery swaps.</span></div>
+        <div class="item"><span class="k">Top hatch</span><span class="v">107<small>mm</small></span><span class="d">Covers the battery and the stack. The front lip hooks under the nose cone, one M2 screw holds the rear and two side pads guide the battery, which drops straight in from the top.</span></div>
+        <div class="item"><span class="k">Fins ×4</span><span class="v">NACA 0020 → 0012</span><span class="d">Flared root and a concave trailing edge: chord <span class="n">101 mm</span> at the root down to <span class="n">45 mm</span> at the nacelle, MAC <span class="n">60.5 mm</span>. An <span class="n">8 × 2.8 mm</span> channel inside each fin carries three 20 AWG motor leads.</span></div>
+        <div class="item"><span class="k">Arm stiffness</span><span class="v">≈ 166<small>Hz</small></span><span class="d">First bending mode of one arm in carbon-filled nylon, from a beam model of the thinner rev. v4.2 fins; about <span class="n">100 Hz</span> in plain PETG, so the main body is meant for PA-CF or PETG-CF.</span></div>
+        <div class="item"><span class="k">Nacelles ×4</span><span class="v">Ø30 × 95<small>mm</small></span><span class="d">The pointed tail cone comes off (one M2 screw) for hex-key access to the motor screws. <span class="n">4 mm</span> motor wall (<span class="n">16 × 16 mm</span>, M3 countersunk), <span class="n">1.6 mm</span> skin.</span></div>
+        <div class="item"><span class="k">NACA inlets ×2</span><span class="v">7°<small>ramp</small></span><span class="d">Flush inlets on both sides just behind the nose cone (<span class="n">85–126 mm</span>), <span class="n">41 mm</span> long with a <span class="n">17 × 5 mm</span> throat that blows onto the battery.</span></div>
+        <div class="item"><span class="k">Exhaust ducts ×4</span><span class="v">NACA-type</span><span class="d">The inlet shape mirrored: a deep exit under a lip, then a <span class="n">30 mm</span> ramp that narrows back to the skin, <span class="n">12 mm</span> wide, between the fins at <span class="n">246–280 mm</span>. One per sector of the internal X-web.</span></div>
+        <div class="item"><span class="k">Nose cone</span><span class="v">77<small>mm</small></span><span class="d">Holds the FPV camera (<span class="n">Ø15 mm</span> window), VTX and receiver, with four <span class="n">Ø4 mm</span> ram inlets. Slides over three fingers and takes two M3 screws. It stays on for battery swaps.</span></div>
+        <div class="item"><span class="k">Stack tray</span><span class="v">Slide-in</span><span class="d">The ESC, flight controller and GPS bolt to a printed tray outside the airframe. It drops in <span class="n">32 mm</span> ahead of its seat, slides aft under a catch and takes two M2 screws.</span></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="printing" aria-labelledby="h-printing">
-    <header class="sec-h"><span class="no">08</span><h2 id="h-printing">Printing</h2><span class="tag">5 parts · 8 prints</span></header>
+    <header class="sec-h"><span class="no">08</span><h2 id="h-printing">Printing</h2><span class="tag">7 parts · 10 prints</span></header>
     <div class="sec-b">
       <div class="items c2">
-        <div class="item"><span class="k">Main body</span><span class="v">169 × 169 × 218<small>mm</small></span><span class="d">Stands on its tail ring. Needs at least <span class="n">220 mm</span> of Z, tree supports under the nacelle ends, and a brim.</span></div>
+        <div class="item"><span class="k">Main body</span><span class="v">170 × 170 × 218<small>mm</small></span><span class="d">Stands on its tail ring. Needs at least <span class="n">220 mm</span> of Z, tree supports under the nacelle ends, and a brim. PA-CF or PETG-CF for arm stiffness.</span></div>
         <div class="item"><span class="k">Nose cone</span><span class="v">60 × 60 × 74<small>mm</small></span><span class="d">On its rim, no supports</span></div>
-        <div class="item"><span class="k">Hatch</span><span class="v">15 × 40 × 118<small>mm</small></span><span class="d">Stands on its front lip; use an <span class="n">8–10 mm</span> brim</span></div>
+        <div class="item"><span class="k">Hatch</span><span class="v">25 × 40 × 118<small>mm</small></span><span class="d">Stands on its front lip; use an <span class="n">8–10 mm</span> brim</span></div>
         <div class="item"><span class="k">Nacelle tail cones ×4</span><span class="v">29 × 29 × 51<small>mm</small></span><span class="d">On the spigot, no supports</span></div>
-        <div class="item"><span class="k">Tail cone</span><span class="v">27 × 27 × 59<small>mm</small></span><span class="d">On the spigot, then glued in</span></div>
-        <div class="item"><span class="k">Settings</span><span class="v">PETG or ASA</span><span class="d"><span class="n">0.4 mm</span> nozzle, <span class="n">0.2 mm</span> layers, 4 walls, 20% gyroid</span></div>
-        <div class="item wide"><span class="k">Hardware</span><span class="v">7 heat-set inserts</span><span class="d"><span class="n">2 × M3</span> for the nose cone, <span class="n">1 × M2</span> for the hatch and <span class="n">4 × M2</span> for the soft-mounted stack. Self-tapping M2 screws hold the nacelle tail cones and the VTX.</span></div>
+        <div class="item"><span class="k">Tail cone</span><span class="v">27 × 27 × 43<small>mm</small></span><span class="d">On the spigot, then glued in. Open tail.</span></div>
+        <div class="item"><span class="k">Stack tray</span><span class="v">58.5 × 36 × 9.5<small>mm</small></span><span class="d">Flat on the bed, no supports</span></div>
+        <div class="item"><span class="k">GPS mount</span><span class="v">22 × 25 × 8<small>mm</small></span><span class="d">Flat on the bed, no supports</span></div>
+        <div class="item"><span class="k">Settings</span><span class="v">PA-CF body, PETG rest</span><span class="d"><span class="n">0.4 mm</span> nozzle, <span class="n">0.2 mm</span> layers, 4 walls, 20% gyroid</span></div>
+        <div class="item wide"><span class="k">Hardware</span><span class="v">3 heat-set inserts</span><span class="d"><span class="n">2 × M3</span> for the nose cone and <span class="n">1 × M2</span> for the hatch. The stack bolts through captive M3 nuts in the tray, the tray takes two M2 × 6 self-tapping screws and the motors <span class="n">16 × M3 × 7</span> countersunk. Self-tapping M2 screws hold the nacelle tail cones and the VTX.</span></div>
       </div>
-      <p class="note">Print the nose cone and hatch in plain PETG or ASA. Carbon-filled filament would block the VTX, receiver and GPS. A carbon-filled main body raises the arm frequency by about 1.7×.</p>
+      <p class="note">Print the nose cone, hatch, tray and GPS mount in plain PETG or ASA. Carbon-filled filament would block the VTX, receiver and GPS. A carbon-filled main body raises the arm frequency by about 1.7×.</p>
     </div>
   </section>
 
@@ -632,12 +639,13 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">09</span><h2 id="h-avionics">Avionics</h2></header>
     <div class="sec-b">
       <div class="items c4">
-        <div class="item"><span class="k">Flight controller</span><span class="v">20 × 20<small>mm</small></span><span class="d">On the 4-in-1 ESC, soft-mounted on four M2 bosses behind the battery</span></div>
-        <div class="item"><span class="k">GPS</span><span class="v">Top of stack</span><span class="d">Under the hatch, for logging speed runs</span></div>
-        <div class="item"><span class="k">Video</span><span class="v">FPV camera</span><span class="d"><span class="n">Ø14 mm</span> lens behind the nose window; VTX in the nose cone</span></div>
-        <div class="item"><span class="k">Receiver</span><span class="v">Compact</span><span class="d">In the nose cone</span></div>
+        <div class="item"><span class="k">Flight controller</span><span class="v">Kakute H7 Mini</span><span class="d">Holybro V1.5: H743, ICM-42688-P, barometer and an AT7456E analog OSD. ArduPilot copter-motor tailsitter or Betaflight.</span></div>
+        <div class="item"><span class="k">GPS</span><span class="v">M10Q-180</span><span class="d">Foxeer, u-blox M10, on top of the stack under the PETG hatch, for logging speed runs</span></div>
+        <div class="item"><span class="k">Video</span><span class="v">Analog</span><span class="d">Foxeer Predator V5 Micro camera behind the <span class="n">Ø15 mm</span> nose window, RushFPV Tank Ultimate Mini VTX (up to <span class="n">800 mW</span>) in the nose cone</span></div>
+        <div class="item"><span class="k">Receiver</span><span class="v">ELRS 2.4 GHz</span><span class="d">RadioMaster RP1 V2, T-antenna across the nose cone</span></div>
         <div class="item span2"><span class="k">Battery swap</span><span class="v">From the top</span><span class="d">Undo one M2 screw and lift the hatch. Plug the XT60, tuck it under the VTX shelf and drop the pack onto its rails. The nose cone stays on.</span></div>
-        <div class="item span2"><span class="k">Battery hold</span><span class="v">Rails, pads, stops</span><span class="d">Two side rails and a keel rail, two pads on the hatch above, and stop tabs behind the pack and in the nose cone ahead of it. <span class="n">0.5 mm</span> clearance all round.</span></div>
+        <div class="item span2"><span class="k">Battery hold</span><span class="v">Rails, pads, stops</span><span class="d">Side rails ahead of the inlets and a keel rail, two pads and two side pads on the hatch, the nose-cone stops ahead and the tray wall behind. <span class="n">0.5 mm</span> clearance all round.</span></div>
+        <div class="item wide"><span class="k">Stack install</span><span class="v">Drop in, slide aft</span><span class="d">Bolt the ESC, flight controller and GPS to the tray, drop it in <span class="n">32 mm</span> ahead of its seat and solder the two lower motors, slide it aft under the catch, then solder the two upper motors from above. The stock <span class="n">150 mm</span> motor leads reach (estimate).</span></div>
       </div>
     </div>
   </section>
@@ -646,9 +654,9 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">10</span><h2 id="h-verification">CAD verification</h2></header>
     <div class="sec-b">
       <div class="items c4">
-        <div class="item"><span class="k">Bodies</span><span class="v">32</span><span class="d">In the Fusion 360 model</span></div>
+        <div class="item"><span class="k">Bodies</span><span class="v">80</span><span class="d">In the Fusion 360 model, every real part</span></div>
         <div class="item"><span class="k">Interferences</span><span class="v">0</span><span class="d">Between any two bodies</span></div>
-        <div class="item span2"><span class="k">Access paths</span><span class="v">12 of 12 clear</span><span class="d">The battery drops in with the nose cone on, a 30 × 30 mm board drops through the hatch, both NACA throats open into the bay, a Ø2.4 mm probe passes every fin's wire channel and a hex key reaches every motor screw.</span></div>
+        <div class="item span2"><span class="k">Access paths</span><span class="v">28 of 28 clear</span><span class="d">The battery drops in with the nose cone on, the stack drops in and slides <span class="n">32 mm</span> aft, hex keys reach the tray and motor screws, an iron reaches the front motor pads, a USB-C plug reaches the flight controller, and both NACA throats and all four exhaust passages are open. Every motor lead clears its fin channel by <span class="n">0.4 mm</span>.</span></div>
       </div>
       <div class="panel">
         <p class="panel-h">Measured minimum clearance</p>
@@ -656,8 +664,9 @@ footer { border-top: 1px solid var(--line); }
           <li><span class="lbl">Hatch to main body</span><span class="track"><span class="fill" style="width:6%"></span></span><span class="val">0.15 mm</span></li>
           <li><span class="lbl">Hatch to nose cone</span><span class="track"><span class="fill" style="width:8%"></span></span><span class="val">0.20 mm</span></li>
           <li><span class="lbl">Camera to nose cone</span><span class="track"><span class="fill" style="width:8%"></span></span><span class="val">0.20 mm</span></li>
-          <li><span class="lbl">Battery to rails and hatch pads</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">0.50 mm</span></li>
-          <li><span class="lbl">4-in-1 ESC to its bosses</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">0.50 mm</span></li>
+          <li><span class="lbl">Battery to rails, hatch pads and tray</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">0.50 mm</span></li>
+          <li><span class="lbl">ESC to the stack tray</span><span class="track"><span class="fill" style="width:14%"></span></span><span class="val">0.35 mm</span></li>
+          <li><span class="lbl">Motor leads to fin channel</span><span class="track"><span class="fill" style="width:16%"></span></span><span class="val">0.40 mm</span></li>
           <li><span class="lbl">Battery to nose-cone stops</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="val">1.00 mm</span></li>
         </ul>
       </div>
@@ -668,10 +677,11 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">11</span><h2 id="h-next">Next steps</h2></header>
     <div class="sec-b">
       <ul class="todo">
-        <li>Print fit-test pieces: nose joint, hatch lip and rear tab</li>
-        <li>Print the airframe in PETG or ASA</li>
-        <li>Wire and soft-mount the 4-in-1 ESC and flight controller</li>
-        <li>Measure arm vibration against the 175 Hz model</li>
+        <li>Measure the real parts (camera length, motor screw depth, battery length) and update the model</li>
+        <li>Print fit-test pieces: nose joint, hatch lip, tray catch</li>
+        <li>Print the main body in PA-CF and the rest in PETG</li>
+        <li>Re-run the CFD with the forward inlets and the exhaust ducts</li>
+        <li>Measure arm vibration against the 166 Hz model</li>
         <li>Flight testing and GPS speed runs</li>
       </ul>
     </div>
@@ -689,7 +699,7 @@ footer { border-top: 1px solid var(--line); }
 <footer>
   <div class="wrap foot">
     <span class="stamp">Top Secret Aero</span>
-    <p>SPEED-QUAD TS5 · rev. v4.1 · Nov 2026 · <a href="https://www.instagram.com/topsecret.aero/" target="_blank" rel="noopener">Instagram @topsecret.aero</a></p>
+    <p>SPEED-QUAD TS5 · rev. v5.2 · Nov 2026 · <a href="https://www.instagram.com/topsecret.aero/" target="_blank" rel="noopener">Instagram @topsecret.aero</a></p>
   </div>
 </footer>
 
@@ -787,45 +797,93 @@ const mat = {
   gps:    new THREE.MeshStandardMaterial({ color: 0x2f74dc, roughness: 0.4 }),
   dark:   new THREE.MeshStandardMaterial({ color: 0x4a4d53, roughness: 0.5 }),
   camera: new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.3, clearcoat: 0.6 }),
+  printed: new THREE.MeshStandardMaterial({ color: 0x8f959d, roughness: 0.55 }),
+  pcb:    new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.6 }),
+  chip:   new THREE.MeshPhysicalMaterial({ color: 0x0f1012, roughness: 0.25, clearcoat: 0.5 }),
+  metal:  new THREE.MeshStandardMaterial({ color: 0xb9bdc4, roughness: 0.3, metalness: 0.9 }),
+  gold:   new THREE.MeshStandardMaterial({ color: 0xd4a64a, roughness: 0.25, metalness: 1 }),
+  white:  new THREE.MeshStandardMaterial({ color: 0xe8e6df, roughness: 0.6 }),
+  rubber: new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.9 }),
+  ceramic:new THREE.MeshStandardMaterial({ color: 0xc9b38a, roughness: 0.7 }),
+  label:  new THREE.MeshStandardMaterial({ color: 0x202226, roughness: 0.5 }),
+  xt60:   new THREE.MeshStandardMaterial({ color: 0xe3b51f, roughness: 0.4 }),
+  wireRed:new THREE.MeshStandardMaterial({ color: 0xc0262f, roughness: 0.45 }),
+  wire:   new THREE.MeshStandardMaterial({ color: 0x2b2d31, roughness: 0.5 }),
+  glass:  new THREE.MeshPhysicalMaterial({ color: 0x3a6ea8, roughness: 0.05, metalness: 0.2, clearcoat: 1 }),
 };
 
 function kind(n) {
   if (n === 'hatch') return 'hatch';
   if (n === 'main_body' || n === 'nose_cone' || n === 'tail_cone' || n.startsWith('nac_tail')) return 'shell';
-  if (n.startsWith('motor_bell')) return 'bell';
+  if (n === 'stack_tray' || n === 'gps_mount') return 'printed';
+  if (n.startsWith('motor_bell') || n.startsWith('prop_nut')) return 'bell';
   if (n.startsWith('motor_base')) return 'base';
   if (n.startsWith('motor_stator')) return 'copper';
+  if (n.startsWith('motor_wires')) return 'wire';
+  if (n.startsWith('motor_screws') || ['stack_screws', 'stack_nuts', 'tray_screws', 'fc_usb', 'gps_shield', 'vtx_shield', 'cap', 'gps_patch_top'].includes(n)) return 'metal';
   if (n.startsWith('prop_')) return 'prop';
-  if (n.startsWith('esc')) return 'esc';
+  if (n === 'esc_pcb') return 'esc';
+  if (n === 'fc_pcb') return 'fc';
+  if (n === 'gps_pcb') return 'gps';
+  if (n === 'gps_patch') return 'ceramic';
+  if (['esc_pads', 'fc_pads', 'xt60_cups', 'vtx_mmcx', 'rx_ufl'].includes(n)) return 'gold';
+  if (n === 'esc_fets' || n.endsWith('_chips') || n === 'rx_chip') return 'chip';
+  if (n.endsWith('_conn') || n === 'bat_balance' || n === 'spacers') return 'white';
+  if (n === 'grommets') return 'rubber';
   if (n === 'battery') return 'battery';
-  if (n === 'fc') return 'fc';
-  if (n === 'gps') return 'gps';
-  if (n === 'camera') return 'camera';
+  if (n === 'bat_label') return 'label';
+  if (n.endsWith('_lead_p')) return 'wireRed';
+  if (n.endsWith('_lead_n')) return 'wire';
+  if (n === 'xt60') return 'xt60';
+  if (n === 'cam_glass') return 'glass';
+  if (n.startsWith('cam_') || n.endsWith('antenna')) return 'camera';
+  if (n === 'vtx_pcb' || n === 'rx_pcb') return 'pcb';
   return 'dark';
 }
 
 const LABEL = {
-  main_body: ['Main body', 'One print: fuselage, four fins and nacelle fronts'],
-  nose_cone: ['Nose cone', 'Camera window, VTX and receiver; two M3 screws'],
-  tail_cone: ['Tail cone', 'Glued spigot joint, Ø8 mm exhaust'],
+  main_body: ['Main body', 'One print: fuselage, four fins, nacelle fronts, NACA inlets and exhaust ducts'],
+  nose_cone: ['Nose cone', 'Camera, VTX and receiver; two M3 screws'],
+  tail_cone: ['Tail cone', 'Glued spigot joint, open tail (Ø10.9 mm exhaust)'],
   hatch: ['Top hatch', '107 mm long; the battery drops in from the top'],
   nac_tail: ['Nacelle tail cone', 'One M2 screw; comes off for motor-screw access'],
-  motor_bell: ['Motor', '2207, 1950 KV'],
-  motor_stator: ['Stator', '12 copper windings'],
-  motor_base: ['Motor base', 'Cooling vents, 16 × 16 mm M3 mount'],
-  prop: ['Prop', '5 × 5 two-blade'],
-  esc_4in1: ['4-in-1 ESC', '20 × 20 mm, soft-mounted under the FC'],
-  battery: ['Battery', '6S 1300 mAh LiPo, 215 g'],
-  fc: ['Flight controller', '20 × 20 mm'],
-  gps: ['GPS', 'Logs speed runs'],
-  vtx: ['Video transmitter', 'In the nose cone'],
-  rx: ['Receiver', 'In the nose cone'],
-  xt60: ['XT60', 'Battery plug, tucked under the VTX shelf'],
-  camera: ['FPV camera', 'Ø14 mm lens'],
+  stack_tray: ['Stack tray', 'Printed; slides 32 mm aft under a catch, two M2 screws'],
+  gps_mount: ['GPS mount', 'Printed; on the two front stack screws'],
+  motor_bell: ['Motor', 'T-Motor F60 PRO V, 2207.5, 1950 KV'],
+  motor_stator: ['Stator', '22 × 7.5 mm, 12 windings'],
+  motor_base: ['Motor base', '16 × 16 mm M3 mount'],
+  motor_screws: ['Motor screws', 'M3 × 7 countersunk, in the 4 mm motor wall'],
+  motor_wires: ['Motor leads', '3 × 20 AWG through the 8 × 2.8 mm fin channel'],
+  prop: ['Prop', 'Gemfan 5152 two-blade, 5.1 × 5.2 in'],
+  prop_nut: ['Prop nut', 'M5 lock nut'],
+  esc: ['4-in-1 ESC', 'Sequre Blueson A1, 70 A × 4, AM32'],
+  cap: ['Capacitor', '35 V low-ESR, on the ESC battery pads'],
+  fc: ['Flight controller', 'Holybro Kakute H7 Mini V1.5, analog OSD'],
+  fc_usb: ['USB-C', 'Reached through the hatch with the battery out'],
+  gps: ['GPS', 'Foxeer M10Q-180, logs speed runs'],
+  grommets: ['Rubber grommets', 'Soft-mount the ESC and flight controller'],
+  spacers: ['Nylon spacers', '5 mm between the boards, 8 mm under the GPS mount'],
+  stack_screws: ['Stack screws', '2 × M3 × 15 aft, 2 × M3 × 25 fore'],
+  stack_nuts: ['M3 nuts', 'Captive in the tray'],
+  tray_screws: ['Tray screws', '2 × M2 × 6 self-tapping'],
+  battery: ['Battery', 'Tattu R-Line V6 6S 1300 mAh 160C, 203 g'],
+  bat_lead: ['Battery leads', '12 AWG to the XT60'],
+  bat_balance: ['Balance lead', 'JST-XH, tucked in the nose cone'],
+  esc_lead: ['ESC power leads', '12 AWG, under the tray and the battery to the nose'],
+  xt60: ['XT60', 'AMASS XT60H, under the VTX shelf'],
+  cam: ['FPV camera', 'Foxeer Predator V5 Micro, analog'],
+  vtx: ['Video transmitter', 'RushFPV Tank Ultimate Mini, analog, up to 800 mW'],
+  vtx_antenna: ['VTX antenna', '5.8 GHz, inside the nose cone'],
+  rx: ['Receiver', 'RadioMaster RP1 V2, ExpressLRS 2.4 GHz'],
+  rx_antenna: ['Receiver antenna', 'T-antenna across the nose cone'],
 };
+const PREFIX = [['esc_lead', 'esc_lead'], ['bat_lead', 'bat_lead'], ['bat_label', 'battery'], ['esc_', 'esc'], ['fc_', 'fc'],
+  ['gps_', 'gps'], ['cam_', 'cam'], ['vtx_', 'vtx'], ['rx_', 'rx'], ['xt60', 'xt60']];
 function labelFor(name) {
   const base = name.replace(/_\d$/, '');
-  const [t, d] = LABEL[name] || LABEL[base] || [name, ''];
+  let entry = LABEL[name] || LABEL[base];
+  if (!entry) for (const [p, k] of PREFIX) if (name.startsWith(p)) { entry = LABEL[k]; break; }
+  const [t, d] = entry || [name, ''];
   if (base === 'prop') {
     const slot = Number(name.slice(-1));
     return [t, d + (slot % 2 ? ', counter-clockwise' : ', clockwise') + ' seen from the nose'];
