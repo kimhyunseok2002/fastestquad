@@ -310,6 +310,11 @@ ul.todo li::before { content: ""; position: absolute; left: 2px; top: 18px; widt
 .claude-band .mark { flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); padding-top: 2px; }
 .claude-band p { margin: 0; font-size: 14.5px; line-height: 1.55; }
 .claude-band p + p { margin-top: 6px; color: var(--muted); font-size: 13.5px; }
+.runhead { margin: 34px 0 10px; font-size: 20px; font-weight: 700; letter-spacing: .01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.runhead:first-of-type { margin-top: 26px; }
+.runhead span { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #c6ff1a; border: 1px solid rgba(198,255,26,.45); border-radius: 3px; padding: 3px 8px; }
+.runhead.old span { color: var(--muted); border-color: var(--line2); }
+.runlead { margin: 0 0 18px; max-width: 72ch; color: var(--muted); line-height: 1.6; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .shot { margin: 0; min-width: 0; }
 .shot.wide { grid-column: 1 / -1; }
@@ -602,15 +607,38 @@ footer { border-top: 1px solid var(--line); }
   </section>
 
   <section class="sec" id="cfd" aria-labelledby="h-cfd">
-    <header class="sec-h"><span class="no">06</span><h2 id="h-cfd">CFD analysis</h2><span class="tag">300 km/h · simulated</span></header>
+    <header class="sec-h"><span class="no">06</span><h2 id="h-cfd">CFD analysis</h2><span class="tag">300 km/h · OpenFOAM + Autodesk · simulated</span></header>
     <div class="sec-b">
       <div class="claude-band">
         <span class="mark">Run by Claude</span>
         <div>
-          <p>Every step of this analysis was done by Claude, Anthropic's AI, on its own. It built the flow geometry in Fusion 360 and drove Autodesk CFD 2027 through import, materials, boundary conditions, mesh and solve. Then it placed the cut planes and streamlines and took the screenshots below.</p>
-          <p>Nobody clicked anything in the CFD software. CFD's Python API crashes on boundary conditions, so Claude set them by operating the program's own window. The builder only said what to analyze.</p>
+          <p>Every step of this analysis was done by Claude, Anthropic's AI, on its own. It ran two studies: OpenFOAM on the current v5.2 shape, and before that Autodesk CFD 2027 on rev. v4.2. In both it built the flow geometry in Fusion 360, set up the mesh and boundary conditions, solved, and made the pictures below.</p>
+          <p>Nobody clicked anything in the CFD software. OpenFOAM ran from scripts. In Autodesk CFD the Python API crashes on boundary conditions, so Claude set them by operating the program's own window. The builder only said what to analyze.</p>
         </div>
       </div>
+      <h3 class="runhead"><span>Run 2 · latest</span>OpenFOAM · rev. v5.2 · 300 km/h</h3>
+      <p class="runlead">Claude then ran a second, finer study in OpenFOAM, the open-source CFD code, on the current v5.2 shape. It exported a sealed outer shell from Fusion 360, meshed it with snappyHexMesh (662,616 cells), solved it with k-ω SST at 0° and 6° and rendered the pictures below in ParaView. All of it ran from scripts: no one opened a CFD window.</p>
+      <div class="items c4">
+        <div class="item"><span class="k">Drag at 300 km/h</span><span class="v">6.0<small>N</small></span><span class="d">0° incidence · 74% pressure, 26% skin friction</span></div>
+        <div class="item"><span class="k">Drag area CdA</span><span class="v">14.1<small>cm²</small></span><span class="d">Sealed shape, no props · Run 1 gave 45</span></div>
+        <div class="item"><span class="k">Lift at 6°</span><span class="v">16.1<small>N</small></span><span class="d">Carries the <span class="n">≈7.1 N</span> weight at about 2.7° (linear estimate)</span></div>
+        <div class="item"><span class="k">Pitch stability</span><span class="v">Stable</span><span class="d">Nose-down <span class="n">0.18 N·m</span> about the CG at 6°</span></div>
+      </div>
+      <div class="shots">
+        <figure class="shot wide"><a href="cfd/of_cp_iso_front.jpg" target="_blank" rel="noopener"><img src="cfd/of_cp_iso_front.jpg" alt="Surface pressure coefficient on the BLACKBIRD-5, front three-quarter view" loading="lazy" width="1600" height="933"></a><figcaption><b>Surface pressure</b> · Cp at 0°, 300 km/h. Red is stagnation on the nose and flat motor fronts, blue is suction over the motor shoulders and fin roots.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_cp_iso_rear.jpg" target="_blank" rel="noopener"><img src="cfd/of_cp_iso_rear.jpg" alt="Surface pressure coefficient, rear three-quarter view" loading="lazy" width="1600" height="933"></a><figcaption><b>From behind</b> · pressure recovers along the tail cone and nacelle tails.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_cp_front.jpg" target="_blank" rel="noopener"><img src="cfd/of_cp_front.jpg" alt="Surface pressure coefficient seen head-on" loading="lazy" width="1600" height="933"></a><figcaption><b>Head-on</b> · the four motor fronts take most of the stagnation load.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_u_sym.jpg" target="_blank" rel="noopener"><img src="cfd/of_u_sym.jpg" alt="Velocity magnitude on the symmetry plane through the fuselage" loading="lazy" width="1600" height="933"></a><figcaption><b>Velocity, centre plane</b> · the slow wake (green) trails the tail cone.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_u_nacelle.jpg" target="_blank" rel="noopener"><img src="cfd/of_u_nacelle.jpg" alt="Velocity magnitude on a plane through two nacelles" loading="lazy" width="1600" height="933"></a><figcaption><b>Velocity, nacelle plane</b> · wakes from the flat motor fronts and the fin roots.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_stream_iso.jpg" target="_blank" rel="noopener"><img src="cfd/of_stream_iso.jpg" alt="Streamlines around the airframe colored by speed ratio" loading="lazy" width="1600" height="933"></a><figcaption><b>Streamlines</b> · colored by local speed over flight speed, 0.7 to 1.3.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_stream_side.jpg" target="_blank" rel="noopener"><img src="cfd/of_stream_side.jpg" alt="Streamlines around the airframe, side view" loading="lazy" width="1600" height="933"></a><figcaption><b>Side view</b> · the flow speeds up over the nacelles and stays attached on the fuselage.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_cp_sym.jpg" target="_blank" rel="noopener"><img src="cfd/of_cp_sym.jpg" alt="Pressure coefficient on the centre plane" loading="lazy" width="1600" height="933"></a><figcaption><b>Pressure field</b> · high pressure ahead of the nose, a weak suction band along the body.</figcaption></figure>
+        <figure class="shot"><a href="cfd/of_u_wake.jpg" target="_blank" rel="noopener"><img src="cfd/of_u_wake.jpg" alt="Velocity deficit in a plane behind the aircraft, X pattern of the fins" loading="lazy" width="1600" height="933"></a><figcaption><b>Wake, one length behind</b> · velocity deficit. Four nacelle wakes joined by the X fins.</figcaption></figure>
+        <figure class="shot wide"><a href="cfd/of_thrust_drag_dark.jpg" target="_blank" rel="noopener"><img src="cfd/of_thrust_drag_dark.jpg" alt="Thrust and drag versus airspeed for both CFD drag results" loading="lazy" width="1600" height="613"></a><figcaption><b>What it means for top speed</b> · modeled thrust (BEM, 4.1 V/cell) against drag. 14 cm² gives about 386 km/h, 45 cm² about 331 km/h. Theoretical.</figcaption></figure>
+        <figure class="shot wide"><a href="cfd/of_conv_dark.jpg" target="_blank" rel="noopener"><img src="cfd/of_conv_dark.jpg" alt="Solver residuals and drag history over 900 iterations" loading="lazy" width="1600" height="560"></a><figcaption><b>Convergence</b> · residuals flatten by iteration 300. Drag holds at 6.00 N within 0.7%.</figcaption></figure>
+      </div>
+      <p class="note">OpenFOAM v2212, simpleFoam, k-ω SST with wall functions, half model with a symmetry plane, 900 iterations per case. The shape is sealed: no cooling flow, no spinning props, smooth skin. So read 14.1 cm² as a lower bound and the Run 1 value as an upper bound. The flying drag should sit between them. Not wind-tunnel or flight data.</p>
+      <h3 class="runhead old"><span>Run 1 · earlier</span>Autodesk CFD 2027 · rev. v4.2</h3>
       <div class="items c4">
         <div class="item"><span class="k">Drag at 300 km/h</span><span class="v">18.95<small>N</small></span><span class="d">88% pressure drag, 12% skin friction</span></div>
         <div class="item"><span class="k">Drag area CdA</span><span class="v">45<small>cm²</small></span><span class="d">Same at 280 and 300 km/h</span></div>
@@ -625,12 +653,12 @@ footer { border-top: 1px solid var(--line); }
         <figure class="shot"><a href="cfd/naca_inlet.jpg" target="_blank" rel="noopener"><img src="cfd/naca_inlet.jpg" alt="Close-up of the flush NACA inlet in the flow model" loading="lazy" width="1600" height="538"></a><figcaption><b>The NACA inlet</b> in the flow model Claude built in Fusion 360.</figcaption></figure>
       </div>
       <div class="panel">
-        <p class="panel-h">What it says about 300 km/h</p>
+        <p class="panel-h">What Run 1 says about 300 km/h</p>
         <ul class="todo">
           <li><b>Props first.</b> 300 km/h needs a pitch speed of about 375–405 km/h, and the Gemfan 5152 at 1950 KV gives 292–331. Pitch × rpm has to go up 35–45%: higher pitch, higher KV or 8S.</li>
           <li><b>Spinners on the motors.</b> 88% of the drag is pressure drag, so the flat motor fronts are the first shape fix.</li>
           <li><b>A bigger battery.</b> 110–135 A means 85–105C from a 6S 1300 mAh pack.</li>
-          <li><b>Bay airflow.</b> Since this run the inlets moved 40 mm forward to blow onto the battery, and the air now leaves through four NACA-type exhaust ducts at the tail (rev. v5.1–v5.2). Not re-simulated yet.</li>
+          <li><b>Bay airflow.</b> Since this run the inlets moved 40 mm forward to blow onto the battery, and the air now leaves through four NACA-type exhaust ducts at the tail (rev. v5.1–v5.2). The OpenFOAM run sealed the ducts, so the bay flow is not re-simulated yet.</li>
         </ul>
       </div>
       <ol class="pipeline" aria-label="How Claude ran it">
