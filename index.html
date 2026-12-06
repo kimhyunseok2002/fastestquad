@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SPEED-QUAD TS5</title>
-<meta name="description" content="Spec sheet and interactive 3D model of the SPEED-QUAD TS5, a 5-inch 6S tail-sitter speed quad with a fully 3D-printed airframe, designed in Fusion 360.">
+<title>BLACKBIRD-5</title>
+<meta name="description" content="Spec sheet and interactive 3D model of the BLACKBIRD-5, a 5-inch 6S tail-sitter speed quad with a fully 3D-printed airframe, designed in Fusion 360.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SPEED-QUAD TS5">
-<meta property="og:description" content="Spec sheet and interactive 3D model of the SPEED-QUAD TS5, a 5-inch 6S tail-sitter speed quad with a fully 3D-printed airframe, designed in Fusion 360.">
+<meta property="og:title" content="BLACKBIRD-5">
+<meta property="og:description" content="Spec sheet and interactive 3D model of the BLACKBIRD-5, a 5-inch 6S tail-sitter speed quad with a fully 3D-printed airframe, designed in Fusion 360.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 8 24 24M24 8 8 24' stroke='%23d0142c' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23e7e9ec'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,6 +251,48 @@ ul.todo { margin: 0; padding: 0; list-style: none; display: grid; }
 ul.todo li { border-top: 1px solid var(--line2); padding: 12px 0 12px 26px; position: relative; font-size: 15px; }
 ul.todo li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 10px; height: 10px; border: 1px solid var(--muted); border-radius: 2px; }
 
+/* buy: neon lime so it stands out against the black / red palette */
+.buyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 10px; }
+.buy-btn {
+  display: inline-flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap;
+  font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 18px; letter-spacing: .02em; text-transform: uppercase;
+  color: #0b1000; background: #c6ff1a; border-radius: 3px; padding: 15px 24px;
+  box-shadow: 0 0 0 0 rgba(198, 255, 26, .6), 0 10px 34px rgba(198, 255, 26, .3); animation: buypulse 2.4s ease-out infinite;
+}
+.buy-btn span { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .04em; text-transform: none; background: rgba(0, 0, 0, .14); padding: 3px 8px; border-radius: 2px; }
+.buy-btn:hover { background: #d9ff5c; box-shadow: 0 0 44px rgba(198, 255, 26, .6); }
+.buy-btn.big { font-size: 22px; padding: 18px 30px; margin-top: 28px; }
+.buy-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@keyframes buypulse { 0% { box-shadow: 0 0 0 0 rgba(198, 255, 26, .6), 0 10px 34px rgba(198, 255, 26, .3); } 70% { box-shadow: 0 0 0 16px rgba(198, 255, 26, 0), 0 10px 34px rgba(198, 255, 26, .3); } 100% { box-shadow: 0 0 0 0 rgba(198, 255, 26, 0), 0 10px 34px rgba(198, 255, 26, .3); } }
+.secnav a.nav-buy { color: #0b1000; background: #c6ff1a; border-color: #c6ff1a; font-weight: 600; }
+.secnav a.nav-buy:hover { background: #d9ff5c; color: #0b1000; }
+.buy-inline { color: #c6ff1a; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(198, 255, 26, .5); }
+.buy { border-top: 1px solid var(--line); background: radial-gradient(90% 120% at 100% 0%, rgba(198, 255, 26, .10), transparent 60%), #030303; padding-block: 64px; }
+.buy-h h2 { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 5vw, 54px); line-height: .95; margin: 10px 0 12px; text-transform: uppercase; }
+.buy-h p { margin: 0; color: var(--muted); font-size: 16px; }
+.buy-eb { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #c6ff1a; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.tier { border: 1px solid var(--line2); border-radius: 4px; padding: 22px 22px 18px; background: #07080a; display: flex; flex-direction: column; }
+.tier.hot { border-color: rgba(198, 255, 26, .7); box-shadow: inset 0 0 0 1px rgba(198, 255, 26, .25); }
+.t-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.tier.hot .t-k { color: #c6ff1a; }
+.t-p { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 46px; line-height: 1; margin: 10px 0 14px; }
+.tier ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.tier li { font-size: 14.5px; color: var(--fg); padding-left: 20px; position: relative; }
+.tier li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid #c6ff1a; border-bottom: 2px solid #c6ff1a; transform: rotate(-45deg); }
+.buy-fine { margin: 16px 0 0; font-size: 13px; color: var(--faint); }
+.buy-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50; text-decoration: none; white-space: nowrap;
+  font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 15px; letter-spacing: .03em; text-transform: uppercase;
+  color: #0b1000; background: #c6ff1a; border-radius: 999px; padding: 13px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 26px rgba(198, 255, 26, .45);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.buy-float.on { opacity: 1; transform: none; pointer-events: auto; }
+.buy-float:hover { background: #d9ff5c; }
+@media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } .buy-btn { width: 100%; justify-content: center; } .buy-float { left: 14px; right: 14px; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .buy-btn { animation: none; } .buy-float { transition: none; } }
+
 /* follow band */
 .cta { border-top: 1px solid var(--line); background: radial-gradient(120% 160% at 0% 0%, rgba(208, 20, 44, .18), transparent 55%), #050506; }
 .cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 36px; }
@@ -331,15 +373,19 @@ footer { border-top: 1px solid var(--line); }
     <span class="stamp">Top Secret Aero</span>
     <a class="ig" href="https://www.instagram.com/topsecret.aero/" target="_blank" rel="noopener">Instagram <b>@topsecret.aero</b></a>
   </div>
-  <h1>SPEED-QUAD TS5</h1>
+  <h1>BLACKBIRD-5</h1>
   <p class="lede">A 5-inch, 6S tail-sitter quad built for straight-line speed, with a fully 3D-printed airframe. It takes off nose-up, pitches over 90° and flies on four X-pattern fins, with a motor nacelle at the tip of each fin.</p>
   <p class="status">Design study · Fusion 360 · rev. v5.2 · real parts modeled, print files ready, not yet printed or flown</p>
   <p class="status">Modeled and CFD-tested by Claude, Anthropic's AI · <a href="#cfd">see the CFD run</a> · <a href="https://kimhyunseok.gumroad.com/l/fieldmanual" target="_blank" rel="noopener">the Fusion 360 setup</a></p>
+  <div class="buyrow">
+    <a class="buy-btn" href="https://kimhyunseok.gumroad.com/l/blackbird-5" target="_blank" rel="noopener">Buy the print files <span>from $29</span></a>
+    <span class="buy-sub">STL · 3MF · STEP · assembly guide · parts list</span>
+  </div>
 </header>
 
 <section class="bay" aria-label="3D model">
   <div class="viewer" id="viewer">
-    <canvas id="scene" aria-label="Interactive 3D model of the SPEED-QUAD TS5"></canvas>
+    <canvas id="scene" aria-label="Interactive 3D model of the BLACKBIRD-5"></canvas>
     <div class="loading" id="loading">Loading 3D model…</div>
     <div class="hud" id="hud" hidden><b id="hud-t"></b><span id="hud-d"></span></div>
     <div class="flowtag" id="flowtag" hidden>Airflow · modeled, not measured</div>
@@ -355,7 +401,7 @@ footer { border-top: 1px solid var(--line); }
 </section>
 
 <section class="wrap figures" aria-label="Key figures">
-  <div class="fig"><span class="k">Length</span><span class="v">360<small>mm</small></span><span class="s">nose tip to tail</span></div>
+  <div class="fig"><span class="k">Length</span><span class="v">321<small>mm</small></span><span class="s">nose tip to tail</span></div>
   <div class="fig"><span class="k">Span</span><span class="v">≈270<small>mm</small></span><span class="s">across prop discs</span></div>
   <div class="fig"><span class="k">All-up weight</span><span class="v">≈722<small>g</small></span><span class="s">estimated, 6S 1300 mAh</span></div>
   <div class="fig"><span class="k">Pitch-speed ceiling</span><span class="v">≈331<small>km/h</small></span><span class="s">25.2 V, theoretical</span></div>
@@ -374,6 +420,7 @@ footer { border-top: 1px solid var(--line); }
     <a href="#avionics"><span class="no">09</span>Avionics</a>
     <a href="#verification"><span class="no">10</span>CAD check</a>
     <a href="#next"><span class="no">11</span>Next steps</a>
+    <a href="#buy" class="nav-buy">Buy files</a>
   </div>
 </nav>
 
@@ -396,7 +443,7 @@ footer { border-top: 1px solid var(--line); }
     <header class="sec-h"><span class="no">02</span><h2 id="h-dimensions">Dimensions</h2></header>
     <div class="sec-b">
       <div class="items">
-        <div class="item"><span class="k">Overall length</span><span class="v">360<small>mm</small></span><span class="d">Nose tip to tail</span></div>
+        <div class="item"><span class="k">Overall length</span><span class="v">321<small>mm</small></span><span class="d">Nose tip to tail</span></div>
         <div class="item"><span class="k">Span across props</span><span class="v">≈ 270<small>mm</small></span></div>
         <div class="item"><span class="k">Motor to motor</span><span class="v">198<small>mm</small></span><span class="d">Diagonal · <span class="n">140.0 mm</span> adjacent</span></div>
         <div class="item"><span class="k">Motor radius</span><span class="v">99<small>mm</small></span><span class="d">From the fuselage axis</span></div>
@@ -499,7 +546,7 @@ footer { border-top: 1px solid var(--line); }
       </ul>
       </div>
       <div class="items">
-        <div class="item"><span class="k">Center of gravity</span><span class="v">157.4<small>mm</small></span><span class="d">Behind the nose tip (43.7% of length), on the centerline</span></div>
+        <div class="item"><span class="k">Center of gravity</span><span class="v">157.4<small>mm</small></span><span class="d">Behind the nose tip (48% of length), on the centerline</span></div>
         <div class="item"><span class="k">Fin aerodynamic center</span><span class="v">201.0<small>mm</small></span><span class="d">Behind the nose tip, <span class="n">43.6 mm</span> behind the CG</span></div>
         <div class="item"><span class="k">Static margin</span><span class="v">≈ 72%<small>MAC</small></span><span class="d">From the fins alone (MAC <span class="n">60.5 mm</span>). The fuselage's destabilizing effect isn't included, so the real margin is lower.</span></div>
       </div>
@@ -632,6 +679,7 @@ footer { border-top: 1px solid var(--line); }
         <div class="item wide"><span class="k">Hardware</span><span class="v">3 heat-set inserts</span><span class="d"><span class="n">2 × M3</span> for the nose cone and <span class="n">1 × M2</span> for the hatch. The stack bolts through captive M3 nuts in the tray, the tray takes two M2 × 6 self-tapping screws and the motors <span class="n">16 × M3 × 7</span> countersunk. Self-tapping M2 screws hold the nacelle tail cones and the VTX.</span></div>
       </div>
       <p class="note">Print the nose cone, hatch, tray and GPS mount in plain PETG or ASA. Carbon-filled filament would block the VTX, receiver and GPS. A carbon-filled main body raises the arm frequency by about 1.7×.</p>
+      <p class="note"><a class="buy-inline" href="https://kimhyunseok.gumroad.com/l/blackbird-5" target="_blank" rel="noopener">Get the print-ready STL / 3MF files →</a></p>
     </div>
   </section>
 
@@ -688,6 +736,23 @@ footer { border-top: 1px solid var(--line); }
   </section>
 </main>
 
+<section class="buy" id="buy" aria-labelledby="h-buy">
+  <div class="wrap">
+    <header class="buy-h"><span class="buy-eb">On sale now · Gumroad</span><h2 id="h-buy">Print your own BLACKBIRD-5</h2>
+      <p>Every printed part, ready for the slicer. Pick the pack you need.</p></header>
+    <div class="tiers">
+      <div class="tier"><span class="t-k">Tier 1 · Print</span><span class="t-p">$29</span>
+        <ul><li>STL for every part + all-in-one STL</li><li>3MF for Bambu, Orca and Prusa</li><li>9-page assembly guide (PDF)</li><li>Parts list with AliExpress links</li></ul></div>
+      <div class="tier hot"><span class="t-k">Tier 2 · Engineer</span><span class="t-p">$39</span>
+        <ul><li>Everything in Tier 1</li><li>Editable STEP model</li><li>12-page engineering report: OpenFOAM CFD, top speed, mass &amp; CG</li></ul></div>
+      <div class="tier"><span class="t-k">Tier 3 · Commercial / Lab</span><span class="t-p">$99</span>
+        <ul><li>Everything in Tier 2</li><li>License to sell printed parts and built aircraft</li><li>Raw data as CSV + full-res CFD images</li></ul></div>
+    </div>
+    <a class="buy-btn big" href="https://kimhyunseok.gumroad.com/l/blackbird-5" target="_blank" rel="noopener">Buy on Gumroad <span>from $29</span></a>
+    <p class="buy-fine">Digital files only. Motors, electronics and battery are not included. Not yet flown: build and fly at your own risk.</p>
+  </div>
+</section>
+
 <section class="cta" aria-label="Follow the build">
   <div class="wrap cta-in">
     <p><b>This airframe hasn't flown yet.</b> Follow the build on Instagram: prints, first flights and speed runs as they happen.</p>
@@ -696,10 +761,12 @@ footer { border-top: 1px solid var(--line); }
   </div>
 </section>
 
+<a class="buy-float" id="buy-float" href="https://kimhyunseok.gumroad.com/l/blackbird-5" target="_blank" rel="noopener" aria-label="Buy the BLACKBIRD-5 print files on Gumroad, from $29">Buy files · $29+</a>
+
 <footer>
   <div class="wrap foot">
     <span class="stamp">Top Secret Aero</span>
-    <p>SPEED-QUAD TS5 · rev. v5.2 · Nov 2026 · <a href="https://www.instagram.com/topsecret.aero/" target="_blank" rel="noopener">Instagram @topsecret.aero</a></p>
+    <p>BLACKBIRD-5 · rev. v5.2 · Nov 2026 · <a href="https://www.instagram.com/topsecret.aero/" target="_blank" rel="noopener">Instagram @topsecret.aero</a></p>
   </div>
 </footer>
 
@@ -1191,6 +1258,16 @@ renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
 });
+</script>
+<script>
+(function () {
+  var f = document.getElementById('buy-float'), h = document.querySelector('.buyrow'), b = document.getElementById('buy');
+  if (!f || !('IntersectionObserver' in window)) { if (f) f.classList.add('on'); return; }
+  var hv = true, bv = false;
+  function upd() { f.classList.toggle('on', !hv && !bv); }
+  new IntersectionObserver(function (e) { hv = e[0].isIntersecting; upd(); }).observe(h);
+  new IntersectionObserver(function (e) { bv = e[0].isIntersecting; upd(); }).observe(b);
+})();
 </script>
 </body>
 </html>

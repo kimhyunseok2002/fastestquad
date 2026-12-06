@@ -1,6 +1,6 @@
-# SPEED-QUAD TS5
+# BLACKBIRD-5
 
-Interactive 3D model and spec sheet of the **SPEED-QUAD TS5**, a 5-inch, 6S tail-sitter quad built for straight-line speed, with a fully 3D-printed airframe (rev. v5.2: every real part modeled, NACA inlets and NACA-type exhaust ducts). It is a design study modeled in Fusion 360 and has not yet been printed or flown.
+Interactive 3D model and spec sheet of the **BLACKBIRD-5**, a 5-inch, 6S tail-sitter quad built for straight-line speed, with a fully 3D-printed airframe (rev. v5.2: every real part modeled, NACA inlets and NACA-type exhaust ducts). It is a design study modeled in Fusion 360 and has not yet been printed or flown.
 
 By **Top Secret Aero** · Instagram [@topsecret.aero](https://www.instagram.com/topsecret.aero/)
 
